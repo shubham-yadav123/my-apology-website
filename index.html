@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Apology 💗</title>
+<style>
+:root{--pink:#ff78a8;--deep:#bd4778;--pale:#fff0f5;--ink:#70465a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff2f7,#ffe1ed 55%,#fff7fb);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{width:min(760px,92%);margin:auto;padding:28px 0 55px;text-align:center}
+.top{font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:#c46a8d}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.05;margin:12px 0;color:var(--deep)}
+.sub{font-size:1.08rem;line-height:1.7;max-width:570px;margin:0 auto 20px}
+.bear{font-size:clamp(6rem,22vw,10rem);display:inline-block;filter:drop-shadow(0 9px 7px #d98aa855);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.card{background:#ffffffc9;border:1px solid #ffd0e0;border-radius:28px;padding:25px 20px;margin:22px auto;box-shadow:0 14px 40px #d77d9b20;backdrop-filter:blur(8px)}
+h2{color:var(--deep);margin:4px 0 12px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{padding:13px 22px;border-radius:999px;background:var(--pink);color:white;font-weight:700;box-shadow:0 7px 0 #d85c8c;transition:.18s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 #d85c8c}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d85c8c}
+.btn.alt{background:#fff;color:var(--deep);border:2px solid #ffc1d6;box-shadow:0 5px 0 #f4c0d2}
+#reply{min-height:30px;margin-top:16px;font-weight:700;color:var(--deep)}
+.note{display:none;animation:pop .45s ease}
+.note.show{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.reason{font-size:1.02rem;line-height:1.7}
+.reason span{font-size:2rem;display:block;margin-bottom:6px}
+footer{font-size:.85rem;opacity:.75;margin-top:25px}
+.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise 7s linear forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">a tiny page made with care ✨</div>
+  <div class="bear" aria-label="Teddy bear">🧸</div>
+  <h1>I'm Sorry...</h1>
+  <p class="sub">I know things may not have felt nice, and I’m genuinely sorry. You matter, and I’d like to make things right — whenever you’re ready. 💗</p>
+
+  <section class="card">
+    <h2>Can I say one more thing?</h2>
+    <p class="reason">I may not be able to undo what happened, but I can listen, understand, and try to do better. I don’t expect an instant reply or forgiveness.</p>
+    <div class="actions">
+      <button class="btn" id="yes">Okay, tell me 💕</button>
+      <button class="btn alt" id="hug">Send a teddy hug 🧸</button>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+  </section>
+
+  <section class="card note" id="message">
+    <div style="font-size:3rem">💌</div>
+    <h2>A little promise</h2>
+    <p class="reason">I’ll try to be more thoughtful, communicate better, and respect how you feel. Thank you for reading this. Take all the time you need. 🌷</p>
+    <div class="bear" style="font-size:4rem">🧸</div>
+  </section>
+
+  <section class="card">
+    <div style="font-size:2.5rem">🌸 🧸 🌸</div>
+    <h2>One last little thing</h2>
+    <p class="reason">You deserve kindness — today and every day.</p>
+    <button class="btn alt" id="hearts">Send some hearts 💞</button>
+  </section>
+  <footer>Made with a little courage and lots of pink 💗</footer>
+</main>
+<script>
+const reply=document.getElementById('reply');
+document.getElementById('yes').addEventListener('click',()=>{
+  document.getElementById('message').classList.add('show');
+  reply.textContent='Thank you for hearing me out. 💗';
+  document.getElementById('message').scrollIntoView({behavior:'smooth',block:'center'});
+  burst(18);
+});
+document.getElementById('hug').addEventListener('click',()=>{
+  reply.textContent='A soft teddy hug, no pressure attached. 🧸';
+  burst(12);
+});
+document.getElementById('hearts').addEventListener('click',()=>burst(28));
+function burst(n){
+  const symbols=['💗','💕','💖','🌸','✨','🧸'];
+  for(let i=0;i<n;i++){
+    const el=document.createElement('span');
+    el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(18+Math.random()*20)+'px';
+    el.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8500);
+  }
+}
+</script>
+</body>
+</html>
